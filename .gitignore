@@ -1,5 +1,6 @@
 .revision_token
 *.pdf
+!informacion-puesto-oficinas.pdf
 *.png
 *.jpg
 scripts/
