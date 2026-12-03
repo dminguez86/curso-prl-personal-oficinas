@@ -4,3 +4,6 @@
 *.png
 *.jpg
 scripts/
+
+# Juegos Genially exportados (sí se versionan, aunque sean png/jpg)
+!genially/**
