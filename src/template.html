@@ -148,7 +148,7 @@ const T=(h,rows)=>`<div class="tbl"><table><tr>${h.map(x=>`<th>${x}</th>`).join(
 const UL=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 const OL=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>`;
 const NOTE=s=>`<div class="note">${s}</div>`, ALERT=s=>`<div class="alert">⚠️ ${s}</div>`;
-const CASO=(t,s,r)=>`<div class="caso"><b>🧩 Caso práctico: ${t}</b><p>${s}</p><details><summary><b>Ver resolución</b></summary><p>${r}</p></details></div>`;
+const CASO=(t,s,r)=>`<div class="caso"><b>🧩 ${t}</b><p>${s}</p><details><summary><b>Ver resolución</b></summary><p>${r}</p></details></div>`;
 const FLOW=a=>`<div class="flow">${a.map(x=>`<span>${x}</span>`).join("<i>→</i>")}</div>`;
 __CONTENT__
 __ENGINE__
