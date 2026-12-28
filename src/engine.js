@@ -101,7 +101,7 @@ main.innerHTML=`<div><span class="tag">Lección ${m} · Apartado ${i+1} de ${LL.
 <div class="card"><b>🎯 Objetivos.</b> Al terminar esta lección podrás:${UL(l.obj)}</div>
 ${l.b.map((b,j)=>`<details class="bl" ${j<2?"open":""}><summary>${b[0]}</summary><div>${b[1]}</div></details>`).join("")}
 <div class="card key"><b>💡 Idea clave.</b> ${l.key}</div>
-${hasQ?`${gameHTML(l.game,k)}<div class="card" id="qc-${k}" ${gOk(l.game,k)?"":"hidden"}><h3>📝 Autoevaluación</h3><p style="color:var(--mut)">Necesitas ${need} aciertos de ${l.q.length} para dar la lección por superada.</p>${quizHTML(l.q,"q"+k)}</div>`:gOnlyL?gameHTML(l.game,k):`<div class="card" style="text-align:center">${st.done[k]?`<p style="color:var(--ok);font-weight:700;margin:0">✅ Apartado completado.</p>`:`<button class="go" id="rdone">✅ Marcar apartado como leído y continuar ▶</button>`}</div>`}
+${hasQ?`${gameHTML(l.game,k)}<div class="card" id="qc-${k}" ${gOk(l.game,k)?"":"hidden"}><h3>📝 Autoevaluación</h3><p style="color:var(--mut)">Necesitas ${need} aciertos de ${l.q.length} para dar la lección por superada.</p>${quizHTML(l.q,"q"+k)}</div>`:gOnlyL?gameHTML(l.game,k):""}
 <div class="pn"><button id="prev">◀ ${i?"Lección "+m+"."+i:"Portada"}</button><button class="btn" id="next">${nxLabel} ▶</button></div></div>`;
 const markRead=()=>{st.scores[k]=0;st.done[k]=1;save();renderNav({m,p:i});progress()};
 if(hasQ){bindGame(l.game,k);bindQuiz(l.q,"q"+k,need,ok=>{att(k);st.scores[k]=Math.max(ok,st.scores[k]||0);if(ok>=need)st.done[k]=1;save();renderNav({m,p:i});progress()})}
